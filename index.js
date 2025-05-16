@@ -12,6 +12,7 @@ const db = require('./comandos/db');
 const dd = require('./comandos/dd');
 const del = require('./comandos/del');
 const f = require('./comandos/f');
+const s = require('./comandos/s');
 const help = require('./comandos/help');
 
 const comandos = {
@@ -27,6 +28,7 @@ const extracomandos = {
   db, // Revisar la base de datos limite 50
   del, // Borrar toda la tabla
   f, // Alternar entre poner o no la etiqueta de falta de documento
+  s, // Visualizar la ultima fila escrita
   help, // Abre explicacion de comandos
 }
 
@@ -51,7 +53,7 @@ rl.on('line', async (line) => {
   } else if (extracomandos[comando]) {
     extracomandos[comando](args);
   } else {
-    console.log("Comando no reconocido. escribe 'help' para ver la lista de comandos.");
+    console.log("Comando no reconocido. Escribe 'help' para ver la lista de comandos.");
   }
 
   rl.prompt();
