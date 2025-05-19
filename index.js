@@ -32,31 +32,48 @@ const extracomandos = {
   help, // Abre explicacion de comandos
 }
 
+let busy = false;
+
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout,
-  prompt: '> ',
+  prompt: '',
 });
 
 console.log("Comandos disponibles: change, config, d, dd, db, del, f, help");
 rl.prompt();
 
 rl.on('line', async (line) => {
+  if (busy) {
+    console.log("COOLDOWN---------------------------")
+    console.log('Espera a que termine el comando anterior…');
+    rl.prompt();
+    return;
+  }
+  busy = true;
+
   const partes = line.trim().split(' ');
   const comando = partes[0].toLowerCase();
   const args = partes.slice(0);
+  
+  try {
 
   if (comando === '') {
-    comandos.registrar();
+    await comandos.registrar();
   } else if (!isNaN(parseInt(comando)) && isFinite(comando)) {
-    comandos.setnumber(args);
+    await comandos.setnumber(args);
   } else if (extracomandos[comando]) {
-    extracomandos[comando](args);
+    await extracomandos[comando](args);
   } else {
     console.log("Comando no reconocido. Escribe 'help' para ver la lista de comandos.");
   }
 
-  rl.prompt();
+  } catch (err) {
+  console.error('Error ejecutando el comando:', err.message);
+  } finally {
+    busy = false;
+    rl.prompt();
+  }
 }).on('close', () => {
   console.log("¡Hasta luego!");
   process.exit(0);
