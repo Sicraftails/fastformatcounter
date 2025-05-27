@@ -1,11 +1,36 @@
-const mysql = require('mysql2/promise');
-require('dotenv').config();
+const sqlite3 = require('sqlite3');
+const sql3 = sqlite3.verbose();
 
-const pool = mysql.createPool({
-  host: process.env.DB_HOST,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+const pool = new sql3.Database('./mydata.db', sqlite3.OPEN_READWRITE | sqlite3.OPEN_CREATE, connected);
+
+function connected(err) {
+  if (err) {
+    console.log(err.message);
+    return;
+  }
+  console.log('Created the DB or SQLite DB does already exist');
+}
+
+let sql = `
+CREATE TABLE IF NOT EXISTS informes (
+  n BIGINT,
+  informe VARCHAR(255),
+  copy BIGINT
+);
+
+CREATE TABLE IF NOT EXISTS formato (
+  format VARCHAR(255),
+  digits BIGINT
+);
+`;
+
+pool.exec(sql, (err) => {
+  if (err) {
+    console.log('Error creating tables:', err.message);
+    return;
+  }
+  console.log('Tables created successfully');
 });
+
 
 module.exports = pool;
