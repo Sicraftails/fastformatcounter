@@ -7,32 +7,36 @@ function numberFormat(numero, digitos) {
   return numeroStr.padStart(digitos, '0');
 }
 
-module.exports = async () => {
+module.exports = () => {
   try {
-    const [formatoRows] = await pool.query('SELECT format, digits FROM formato LIMIT 1');
-    if (formatoRows.length == 0){
-      console.error("ERROR----------------------------")
-      console.error("Los datos de la tabla 'format' de tu base de datos está vacía o el formato es incorrecto.")
-    }    
+    const formatoRows = pool.prepare('SELECT format, digits FROM formato LIMIT 1').all();
+    if (formatoRows.length === 0) {
+      console.error("ERROR----------------------------");
+      console.error("Los datos de la tabla 'formato' de tu base de datos están vacíos o el formato es incorrecto.");
+      return;
+    }
+
     const format = formatoRows[0].format;
     const digits = formatoRows[0].digits;
-  
-    let [rows] = await pool.query('SELECT * FROM informes ORDER BY n DESC LIMIT 1');
-    if (rows.length == 0) {
-      let resultado = format.replace('?', numberFormat(1, digits));
-      await pool.query('INSERT INTO informes (n, informe) VALUES (1, ?)', [resultado]);
+
+    const rows = pool.prepare('SELECT * FROM informes ORDER BY n DESC LIMIT 1').all();
+
+    if (rows.length === 0) {
+      const resultado = format.replace('?', numberFormat(1, digits));
+      pool.prepare('INSERT INTO informes (n, informe, copy) VALUES (?, ?, ?)').run(1, resultado, 1);
     } else {
-      const last = (rows[0].n + 1);
-      let resultado = format.replace('?', numberFormat(last, digits));
-      await pool.query('INSERT INTO informes (n, informe) VALUES (?, ?)', [last, resultado]);
+      const last = rows[0].n + 1;
+      const resultado = format.replace('?', numberFormat(last, digits));
+      pool.prepare('INSERT INTO informes (n, informe, copy) VALUES (?, ?, ?)').run(last, resultado, 1);
     }
-  
-    const [final] = await pool.query('SELECT * FROM informes ORDER BY n DESC LIMIT 1');
-    console.log("ADICCIÓN---------------------------")
-    console.log("Número: "+final[0].n)
-    console.log("Informe: "+final[0].informe)
-    
+
+    const final = pool.prepare('SELECT * FROM informes ORDER BY n DESC, copy DESC LIMIT 1').all();
+
+    console.log("ADICCIÓN---------------------------");
+    console.log("Número: " + final[0].n);
+    console.log("Informe: " + final[0].informe);
+
   } catch (err) {
     console.error("Error al ejecutar el comando:", err.message);
   }
-};  
+};
