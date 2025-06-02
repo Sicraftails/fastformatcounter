@@ -5,7 +5,6 @@ const config = require('./config.json')
 // Importar comandos
 const registrar = require('./comandos/registrar');
 const setnumber = require('./comandos/setnumber');
-const change = require('./comandos/change');
 const conf = require('./comandos/conf');
 const d = require('./comandos/d');
 const db = require('./comandos/db');
@@ -21,8 +20,7 @@ const comandos = {
 };
 
 const extracomandos = {
-  change, // Cambiar formato del nombre de informe
-  conf, // Configurar cantidad de digitos del numero
+  conf, // Configurar cantidad de digitos del numero y formato del nombre de informe
   d, // Borrar linea anterior
   dd, // Duplicar el ultimo titulo del informe
   db, // Revisar la base de datos limite 50
