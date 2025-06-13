@@ -1,3 +1,19 @@
+const pool = require('../db');
+
 module.exports = () => {
-  console.log("😄 ¿Por qué el código fue al terapeuta? Porque tenía demasiados bugs internos.");
+  try {
+    const final = pool.prepare('SELECT * FROM informes ORDER BY n DESC, copy DESC LIMIT 1').all();
+    if (final.length === 0) {
+      console.error("ERROR------------------------------");
+      console.error("No hay filas por borrar.");
+      return;
+    }
+    pool.prepare('DELETE FROM informes WHERE informe = ?').run(final[0].informe)
+     
+    console.log("ELIMINACIÓN------------------------");
+    console.log("Informe: " + final[0].informe);
+
+  } catch (err) {
+    console.error("Error al ejecutar el comando:", err.message);
+  }
 };

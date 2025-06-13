@@ -38,6 +38,7 @@ const rl = readline.createInterface({
   prompt: '',
 });
 
+console.clear();
 console.log("Comandos disponibles: change, config, d, dd, db, del, f, help");
 rl.prompt();
 
@@ -61,7 +62,7 @@ rl.on('line', async (line) => {
   } else if (!isNaN(parseInt(comando)) && isFinite(comando)) {
     await comandos.setnumber(args);
   } else if (extracomandos[comando]) {
-    await extracomandos[comando](args);
+    await extracomandos[comando](args, rl);
   } else {
     console.log("Comando no reconocido. Escribe 'help' para ver la lista de comandos.");
   }
@@ -73,6 +74,6 @@ rl.on('line', async (line) => {
     rl.prompt();
   }
 }).on('close', () => {
-  console.log("¡Hasta luego!");
+  console.clear();
   process.exit(0);
 });
