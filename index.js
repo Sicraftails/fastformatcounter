@@ -1,6 +1,5 @@
 const readline = require('readline');
 const pool = require('./db');
-const config = require('./config.json')
 
 // Importar comandos
 const registrar = require('./comandos/registrar');
@@ -39,7 +38,7 @@ const rl = readline.createInterface({
 });
 
 console.clear();
-console.log("Comandos disponibles: change, config, d, dd, db, del, f, help");
+console.log("Comandos disponibles: conf, d, dd, db, del, f, s, help");
 rl.prompt();
 
 rl.on('line', async (line) => {
