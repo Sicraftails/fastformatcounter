@@ -3,7 +3,7 @@ const readlineSync = require('readline-sync');
 
 module.exports = async (args, rl) => {
   try {
-    console.log("SELECCIÓN--------------------------");
+    console.log("\nSELECCIÓN--------------------------");
     console.log("¿Qué desea editar?");
     rl.question('Escribe "1" para editar el formato del informe.\nEscribe "2" para modificar la cantidad de dígitos de los números.\n', (answer) => {
       if (answer === "1") {
@@ -11,7 +11,7 @@ module.exports = async (args, rl) => {
         const result = pool.prepare('SELECT format FROM formato LIMIT 1').get();
 
         let actual = result ? result.format : "";
-        console.log("EDICIÓN----------------------------");
+        console.log("\nEDICIÓN----------------------------");
         console.log(`Formato actual: ${actual}`);
         console.log(`Usa el caracter "?" donde se vayan a posicionar los números.`);
         rl.question("Nuevo formato (deja vacío para cancelar):\n", (nuevoFormato) => {
@@ -32,7 +32,7 @@ module.exports = async (args, rl) => {
         // OPCIÓN 2: Editar cantidad de dígitos
         const result = pool.prepare('SELECT digits FROM formato LIMIT 1').get();
 
-        console.log("EDICIÓN----------------------------");
+        console.log("\nEDICIÓN----------------------------");
         if (result && typeof result.digits === "number") {
           console.log(`Dígitos actuales: ${result.digits}`);
         }

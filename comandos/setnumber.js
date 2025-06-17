@@ -11,7 +11,7 @@ module.exports = (args) => {
   try {
     const formatoRows = pool.prepare('SELECT format, digits FROM formato LIMIT 1').all();
     if (formatoRows.length === 0) {
-      console.error("ERROR----------------------------");
+      console.error("\nERROR----------------------------");
       console.error("Los datos de la tabla 'format' de tu base de datos está vacía o el formato es incorrecto.");
       return;
     }
@@ -35,9 +35,9 @@ module.exports = (args) => {
     const final = pool.prepare('SELECT * FROM informes WHERE informe = ?').get(resultado);
 
     if (rows.length === 0) {
-      console.log("ADICCIÓN---------------------------");
+      console.log("\nADICCIÓN---------------------------");
     } else {
-      console.log("DUPLICACIÓN------------------------");
+      console.log("\nDUPLICACIÓN------------------------");
     }
     console.log("Número: " + final.n);
     console.log("Informe: " + final.informe);

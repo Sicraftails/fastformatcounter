@@ -12,6 +12,8 @@ const del = require('./comandos/del');
 const f = require('./comandos/f');
 const s = require('./comandos/s');
 const help = require('./comandos/help');
+const exp = require('./comandos/exp');
+
 
 const comandos = {
   registrar,
@@ -27,6 +29,7 @@ const extracomandos = {
   f, // Alternar entre poner o no la etiqueta de falta de documento
   s, // Visualizar la ultima fila escrita
   help, // Abre explicacion de comandos
+  exp, // Exporta toda la tabla a un archivo CSV
 }
 
 let busy = false;
@@ -38,7 +41,9 @@ const rl = readline.createInterface({
 });
 
 console.clear();
-console.log("Comandos disponibles: conf, d, dd, db, del, f, s, help");
+console.log("fastformatcounter versión 1.0\n");
+console.log("Copyright (C) Sicraft & OPMI-MDAV.");
+console.log(`Escriba "help" para ver la lista de comandos.`);
 rl.prompt();
 
 rl.on('line', async (line) => {
