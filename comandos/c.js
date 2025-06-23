@@ -2,7 +2,7 @@ const pool = require('../db');
 
 module.exports = async (args, rl) => {
   try {
-    console.log("\nCREACIÓN DE INFORME-----------------");
+    console.log("\nCREACIÓN DE INFORME----------------");
 
     rl.question("Escribe el número del informe:\n", (numInput) => {
       const numero = parseInt(numInput);

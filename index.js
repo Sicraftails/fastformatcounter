@@ -11,9 +11,11 @@ const db = require('./comandos/db');
 const dd = require('./comandos/dd');
 const del = require('./comandos/del');
 const f = require('./comandos/f');
+const manual = require('./comandos/manual');
 const s = require('./comandos/s');
 const help = require('./comandos/help');
 const exp = require('./comandos/exp');
+const z = require('./comandos/exp');
 
 
 const comandos = {
@@ -24,14 +26,16 @@ const comandos = {
 const extracomandos = {
   c, // Especifica numero y formato de informe una sola vez
   conf, // Configurar cantidad de digitos del numero y formato del nombre de informe
-  d, // Borrar linea anterior
-  dd, // Duplicar el ultimo titulo del informe
+  d, // Borrar el titulo de informe de mayor numeración
+  dd, // Duplicar el titulo del informe de mayor numeración
   db, // Revisar la base de datos limite 50
   del, // Borrar toda la tabla
   f, // Alternar entre poner o no la etiqueta de falta de documento
+  manual, // Modo de creación continua de informes
   s, // Visualizar la ultima fila escrita
   help, // Abre explicacion de comandos
   exp, // Exporta toda la tabla a un archivo CSV
+  z, // Elimina último informe escrito
 }
 
 let busy = false;
@@ -43,7 +47,7 @@ const rl = readline.createInterface({
 });
 
 console.clear();
-console.log("fastformatcounter versión 1.0\n");
+console.log("fastformatcounter versión 1.1\n");
 console.log("Copyright (C) Sicraft & OPMI-MDAV.");
 console.log(`Escriba "help" para ver la lista de comandos.`);
 rl.prompt();
