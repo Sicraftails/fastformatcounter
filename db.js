@@ -5,6 +5,7 @@ const pool = new Database('./mydata.db');
 // Crear las tablas si no existen
 pool.exec(`
   CREATE TABLE IF NOT EXISTS informes (
+    ord INTEGER PRIMARY KEY AUTOINCREMENT,
     n INTEGER,
     informe TEXT,
     copy INTEGER

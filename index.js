@@ -4,6 +4,7 @@ const pool = require('./db');
 // Importar comandos
 const registrar = require('./comandos/registrar');
 const setnumber = require('./comandos/setnumber');
+const c = require('./comandos/c');
 const conf = require('./comandos/conf');
 const d = require('./comandos/d');
 const db = require('./comandos/db');
@@ -21,6 +22,7 @@ const comandos = {
 };
 
 const extracomandos = {
+  c, // Especifica numero y formato de informe una sola vez
   conf, // Configurar cantidad de digitos del numero y formato del nombre de informe
   d, // Borrar linea anterior
   dd, // Duplicar el ultimo titulo del informe

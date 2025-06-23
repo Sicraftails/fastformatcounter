@@ -14,7 +14,7 @@ module.exports = () => {
     console.log("\nSELECCIÓN--------------------------");
     for (let i = final.length - 1; i >= 0; i--) {
       const numero = String(final.length - i).padStart(ancho, '0');
-      console.log(`[${numero}] Informe:` + final[i].informe);
+      console.log(`[${numero}] Informe: ` + final[i].informe);
     }
     console.log('-----------------------------------');
 
