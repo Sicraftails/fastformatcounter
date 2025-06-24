@@ -15,7 +15,7 @@ const manual = require('./comandos/manual');
 const s = require('./comandos/s');
 const help = require('./comandos/help');
 const exp = require('./comandos/exp');
-const z = require('./comandos/exp');
+const z = require('./comandos/z');
 
 
 const comandos = {
